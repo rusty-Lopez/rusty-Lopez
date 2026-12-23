@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Draw the profile card. Standard library only, so the Action installs nothing.
 
-Reads data/*.json and writes assets/<piece>-wide-{dark,light}.svg and assets/<piece>-narrow.svg.
+Reads data/*.json and writes assets/<piece>-wide-{dark,light}.svg and assets/<piece>-narrow.svg,
+then README.md, which only places those images and links them.
 Blue always means "this is a link".
 """
 import json
@@ -209,7 +210,7 @@ def pieces(shape, theme, data):
            "head-work": heading("Selected work", shape, t, fonts),
            "head-contact": heading("Get in touch", shape, t, fonts)}
     out.update({i["id"]: work(i, shape, t, fonts) for i in links["work"]})
-    out.update({i: contact(k, v, shape, t, fonts) for i, k, v in links["contact"]})
+    out.update({c["id"]: contact(c["label"], c["value"], shape, t, fonts) for c in links["contact"]})
     return out
 
 
@@ -229,6 +230,26 @@ def self_theming(dark, light):
             f'<g class="light">{light_body.removesuffix(end)}</g>{end}')
 
 
+def picture(name, alt, url=""):
+    """Phone file first, with no colour scheme named: see self_theming."""
+    path = f"./assets/{name}"
+    markup = (f'<picture><source media="(max-width: 600px)" srcset="{path}-narrow.svg">'
+              f'<source media="(prefers-color-scheme: dark)" srcset="{path}-wide-dark.svg">'
+              f'<img src="{path}-wide-light.svg" width="100%" alt="{escape(alt)}"></picture>')
+    return f'<a href="{escape(url)}">{markup}</a>' if url else markup
+
+
+def readme(links):
+    blocks = [
+        [picture("card", links["card"]["alt"], links["card"]["url"])],
+        [picture("head-work", "Selected work")]
+        + [picture(w["id"], f'{w["title"]}. {w["result"]}. {w["note"]}', w["url"]) for w in links["work"]],
+        [picture("head-contact", "Get in touch")]
+        + [picture(c["id"], f'{c["label"]}: {c["value"]}', c["url"]) for c in links["contact"]],
+    ]
+    return "\n".join("<p>\n" + "\n".join(b) + "\n</p>\n" for b in blocks)
+
+
 def main():
     data = [load(n) for n in ("profile", "stats", "portrait", "fonts", "links")]
     assets = ROOT / "assets"
@@ -238,7 +259,8 @@ def main():
     out.update({f"{name}-narrow": self_theming(dark[name], light[name]) for name in dark})
     for name, markup in out.items():
         (assets / f"{name}.svg").write_text(markup, encoding="utf-8")
-    print(f"{len(out)} files written to assets/")
+    (ROOT / "README.md").write_text(readme(data[4]), encoding="utf-8")
+    print(f"{len(out)} files written to assets/, plus README.md")
 
 
 if __name__ == "__main__":
