@@ -1,34 +1,62 @@
 {
+  "card": {
+    "url": "https://rustylopez.dev",
+    "alt": "Raz Lopez, Senior Full Stack Engineer in Abu Dhabi. I build software businesses run on. Works with Swift, Kotlin, Angular, Next.js, Laravel, PostgreSQL, AWS and LangChain. Includes GitHub activity."
+  },
   "work": [
     {
       "id": "work-platform",
+      "url": "https://rustylopez.dev/work/one-engineer-entire-business-platform",
       "title": "One engineer, entire business platform",
       "note": "Production CRM and ERP, kept moving across daily operations.",
       "result": "4M+ lines"
     },
     {
       "id": "work-cloud",
+      "url": "https://rustylopez.dev/work/keeping-a-core-business-platform-online-during-regional-cloud-instability",
       "title": "Core platform online through cloud instability",
       "note": "Response times on key operations, during regional cloud instability.",
       "result": "~3 min to ~300 ms"
     },
     {
       "id": "work-ai",
+      "url": "https://rustylopez.dev/work/i-let-ai-touch-production-with-a-kill-switch",
       "title": "I let AI touch production, with a kill switch",
       "note": "AI actions that are permissioned, reviewable, auditable and stoppable.",
       "result": "Default-deny"
     },
     {
       "id": "work-pwa",
+      "url": "https://rustylopez.dev/work/progressive-web-app-for-restricted-mobile-deployment",
       "title": "A progressive web app for restricted devices",
       "note": "Installed straight from the browser.",
       "result": "No app store"
     }
   ],
   "contact": [
-    ["contact-call", "Book a 30-minute call", "calendly.com/rustylopez"],
-    ["contact-message", "Send a message", "rustylopez.dev/contact"],
-    ["contact-linkedin", "Connect", "LinkedIn"],
-    ["contact-all", "All case studies", "rustylopez.dev/work"]
+    {
+      "id": "contact-call",
+      "url": "https://calendly.com/rustylopez",
+      "label": "Book a 30-minute call",
+      "value": "calendly.com/rustylopez"
+    },
+    {
+      "id": "contact-message",
+      "url": "https://rustylopez.dev/contact",
+      "label": "Send a message",
+      "value": "rustylopez.dev/contact"
+    },
+    {
+      "id": "contact-linkedin",
+      "url": "https://www.linkedin.com/in/rusty-lopez-764bb0257/",
+      "label": "Connect",
+      "value": "LinkedIn"
+    },
+    {
+      "id": "contact-all",
+      "url": "https://rustylopez.dev/work",
+      "label": "All case studies",
+      "value": "rustylopez.dev/work"
+    }
   ]
 }

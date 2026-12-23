@@ -46,6 +46,9 @@ class Artwork(unittest.TestCase):
         for media in re.findall(r'<source media="([^"]+)"', README):
             self.assertFalse("max-width" in media and "prefers-color-scheme" in media, media)
 
+    def test_readme_matches_the_data(self):
+        self.assertEqual(README, build.readme(build.load("links")))
+
     def test_row_that_does_not_fit_is_rejected(self):
         with self.assertRaises(SystemExit):
             build.leader(0, 0, 30, 31, 48, 13, "#000")
