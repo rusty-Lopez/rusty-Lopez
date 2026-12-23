@@ -77,7 +77,7 @@ def portrait(art, theme, x, y, width):
             if tone in "lmn":
                 lens.append(text(*at))
         if runs:
-            body.append(f'<g class="r" style="animation-delay:{r * 22}ms">{"".join(runs)}</g>')
+            body.append(f'<g class="r" style="animation-delay:{r * 12}ms">{"".join(runs)}</g>')
     height = art["rows"] * line
     band = (f'<mask id="m"><rect class="g" x="{x - 70:.0f}" y="{y:.0f}" width="34" '
             f'height="{height:.0f}" fill="#fff"/></mask>')
@@ -137,7 +137,7 @@ def card(shape, theme, profile, stats, art, fonts):
     travel = 520 if shape == "wide" else 440
     css = (
         font_face(fonts, "400") + font_face(fonts, "700") + BASE_CSS
-        + ".r{animation:r .35s ease-out backwards}@keyframes r{from{opacity:0}}"
+        + ".r{animation:r .35s ease-out backwards}@keyframes r{from{opacity:.35}}"
         f".g{{animation:g 7s 2.4s ease-in-out infinite}}@keyframes g{{0%{{transform:skewX(-18deg) translateX(0)}}"
         f"32%,100%{{transform:skewX(-18deg) translateX({travel}px)}}}}"
         "@media (prefers-reduced-motion:reduce){.r,.g{animation:none}}"
