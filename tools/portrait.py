@@ -4,9 +4,12 @@
 Only needed when the photo changes. Requires: pip install pillow numpy opencv-python-headless
 Usage: python tools/portrait.py photo.png --crop 185,45,715,690 --lens "330,278,440,358;462,276,570,356"
 
-Coordinates are pixels in the photo. --lens marks the sunglass lenses (left;right).
+Coordinates are pixels in the photo. --lens marks sunglass lenses (left;right) and is optional.
+Then run python3 tools/build.py. See docs/setup.md.
 """
 import argparse
+import base64
+import io
 import json
 from pathlib import Path
 
@@ -22,9 +25,15 @@ def box(text):
     return [int(v) for v in text.split(",")]
 
 
-def glyph_ramp(font_path):
+def bundled_font():
+    """The same bold Commit Mono the SVGs embed, so the shading matches what is drawn."""
+    fonts = json.loads((ROOT / "data" / "fonts.json").read_text())
+    return io.BytesIO(base64.b64decode(fonts["700"]))
+
+
+def glyph_ramp(font_file):
     """Order glyphs by how much ink they really put down in the font used."""
-    font = ImageFont.truetype(font_path, 40)
+    font = ImageFont.truetype(font_file, 40)
     ink = []
     for g in dict.fromkeys(GLYPHS):
         im = Image.new("L", (24, 48))
@@ -42,7 +51,6 @@ def main():
     ap.add_argument("--lens", default="")
     ap.add_argument("--cols", type=int, default=124)
     ap.add_argument("--aspect", type=float, default=0.56, help="cell width / cell height")
-    ap.add_argument("--font", required=True, help="TTF of the font used in the SVG")
     a = ap.parse_args()
 
     rgb = np.asarray(Image.open(a.photo).convert("RGB"))
@@ -84,15 +92,17 @@ def main():
         cv2.ellipse(lens, ((lx0 + lx1) // 2, ly1 - 34), ((lx1 - lx0) // 2, 34), 0, 0, 360, 255, -1)
     lens_s = cv2.resize(lens[y0:y1, x0:x1], size, interpolation=cv2.INTER_AREA) > 127
 
-    ink, ramp = glyph_ramp(a.font)
+    ink, ramp = glyph_ramp(bundled_font())
     inside = fg_s >= 0.45
     skin = inside & ~lens_s & (sat > 62) & (val > 70)
     cloth = inside & ~lens_s & ~skin
 
     def stretch(region, lo, hi):
         """Spread one material over the full tonal range, so each keeps its own detail."""
+        if not region.any():  # for example, a photo without sunglasses
+            return lum_s
         a_, b_ = np.percentile(lum_s[region], (lo, hi))
-        return np.clip((lum_s - a_) / (b_ - a_), 0, 1)
+        return np.clip((lum_s - a_) / max(b_ - a_, 1e-6), 0, 1)
 
     tone = np.zeros_like(lum_s)
     tone[skin] = stretch(skin, 3, 96)[skin]
