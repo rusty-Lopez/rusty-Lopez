@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Draw the profile card. Standard library only, so the Action installs nothing.
 
-Reads data/*.json and writes assets/<piece>-{wide,narrow}-{dark,light}.svg.
+Reads data/*.json and writes assets/<piece>-wide-{dark,light}.svg and assets/<piece>-narrow.svg.
 Blue always means "this is a link".
 """
 import json
@@ -202,20 +202,43 @@ def contact(key, value, shape, t, fonts):
     return svg(w, h, f"{key}: {value}", font_face(fonts, "400") + BASE_CSS, f'<g font-size="13">{body}</g>', t)
 
 
+def pieces(shape, theme, data):
+    profile, stats, art, fonts, links = data
+    t = THEMES[theme]
+    out = {"card": card(shape, theme, profile, stats, art, fonts),
+           "head-work": heading("Selected work", shape, t, fonts),
+           "head-contact": heading("Get in touch", shape, t, fonts)}
+    out.update({i["id"]: work(i, shape, t, fonts) for i in links["work"]})
+    out.update({i: contact(k, v, shape, t, fonts) for i, k, v in links["contact"]})
+    return out
+
+
+def self_theming(dark, light):
+    """One file that follows the viewer's dark or light setting.
+
+    When a viewer pins a GitHub theme, GitHub rewrites every <source> that mentions
+    prefers-color-scheme and drops its max-width, so phone files cannot be split by
+    theme in the README. The switch lives inside the SVG instead.
+    """
+    head, dark_body = dark.split("</style>", 1)
+    light_body = light.split("</style>", 1)[1]
+    light_body = light_body.replace('id="m"', 'id="n"').replace("url(#m)", "url(#n)")
+    css = ".light{display:none}@media (prefers-color-scheme:light){.light{display:inline}.dark{display:none}}"
+    end = "</svg>\n"
+    return (f'{head}{css}</style><g class="dark">{dark_body.removesuffix(end)}</g>'
+            f'<g class="light">{light_body.removesuffix(end)}</g>{end}')
+
+
 def main():
-    profile, stats, art, fonts = (load(n) for n in ("profile", "stats", "portrait", "fonts"))
-    links = load("links")
-    (ROOT / "assets").mkdir(exist_ok=True)
-    for shape in ("wide", "narrow"):
-        for theme, t in THEMES.items():
-            out = {"card": card(shape, theme, profile, stats, art, fonts),
-                   "head-work": heading("Selected work", shape, t, fonts),
-                   "head-contact": heading("Get in touch", shape, t, fonts)}
-            out.update({i["id"]: work(i, shape, t, fonts) for i in links["work"]})
-            out.update({i: contact(k, v, shape, t, fonts) for i, k, v in links["contact"]})
-            for name, markup in out.items():
-                (ROOT / "assets" / f"{name}-{shape}-{theme}.svg").write_text(markup, encoding="utf-8")
-    print(f'{len(list((ROOT / "assets").glob("*.svg")))} files in assets/')
+    data = [load(n) for n in ("profile", "stats", "portrait", "fonts", "links")]
+    assets = ROOT / "assets"
+    assets.mkdir(exist_ok=True)
+    out = {f"{name}-wide-{theme}": svg_ for theme in THEMES for name, svg_ in pieces("wide", theme, data).items()}
+    dark, light = (pieces("narrow", theme, data) for theme in ("dark", "light"))
+    out.update({f"{name}-narrow": self_theming(dark[name], light[name]) for name in dark})
+    for name, markup in out.items():
+        (assets / f"{name}.svg").write_text(markup, encoding="utf-8")
+    print(f"{len(out)} files written to assets/")
 
 
 if __name__ == "__main__":
