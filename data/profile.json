@@ -1,0 +1,32 @@
+{
+  "name": "Raz Lopez",
+  "handle": "raz@abu-dhabi",
+  "line": "I build software businesses run on.",
+  "groups": [
+    {
+      "rows": [
+        ["Role", "Senior Full Stack Engineer"],
+        ["Based in", "Abu Dhabi, UAE"],
+        ["Open to", "Full-time, select consulting"]
+      ]
+    },
+    {
+      "title": "Stack",
+      "rows": [
+        ["Native", "Swift, SwiftUI, Kotlin, Compose"],
+        ["Web", "Angular, Next.js, TypeScript"],
+        ["Backend", "Laravel, Lumen, n8n"],
+        ["Data", "MySQL, PostgreSQL, Redis"],
+        ["Infra", "AWS, Docker, Nginx"],
+        ["AI", "OpenAI, Anthropic, LangChain"]
+      ]
+    },
+    {
+      "title": "In production",
+      "rows": [
+        ["CRM and ERP code", "4M+ lines"],
+        ["Response time", "~3 min to ~300 ms"]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+name: Update profile card
+
+on:
+  schedule:
+    - cron: "17 1 * * *" # 05:17 in Abu Dhabi
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["data/**", "tools/**"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-card
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch stats
+        run: python3 tools/stats.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_LOGIN: ${{ github.repository_owner }}
+      - name: Draw the card
+        run: python3 tools/build.py
+      - name: Commit if something changed
+        run: |
+          git add data/stats.json assets
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update profile card"
+          git push

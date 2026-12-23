@@ -1,16 +1,19 @@
-## Hi there 👋
+<p>
+<a href="https://rustylopez.dev"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/card-narrow-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/card-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/card-wide-dark.svg"><img src="./assets/card-wide-light.svg" width="100%" alt="Raz Lopez, Senior Full Stack Engineer in Abu Dhabi. I build software businesses run on. Works with Swift, Kotlin, Angular, Next.js, Laravel, PostgreSQL, AWS and LangChain. Includes GitHub activity."></picture></a>
+</p>
 
-<!--
-**rusty-Lopez/rusty-Lopez** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/head-work-narrow-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/head-work-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/head-work-wide-dark.svg"><img src="./assets/head-work-wide-light.svg" width="100%" alt="Selected work"></picture>
+<a href="https://rustylopez.dev/work/one-engineer-entire-business-platform"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/work-platform-narrow-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/work-platform-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/work-platform-wide-dark.svg"><img src="./assets/work-platform-wide-light.svg" width="100%" alt="One engineer, entire business platform. 4M+ lines. Production CRM and ERP, kept moving across daily operations."></picture></a>
+<a href="https://rustylopez.dev/work/keeping-a-core-business-platform-online-during-regional-cloud-instability"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/work-cloud-narrow-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/work-cloud-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/work-cloud-wide-dark.svg"><img src="./assets/work-cloud-wide-light.svg" width="100%" alt="Core platform online through cloud instability. ~3 min to ~300 ms. Response times on key operations, during regional cloud instability."></picture></a>
+<a href="https://rustylopez.dev/work/i-let-ai-touch-production-with-a-kill-switch"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/work-ai-narrow-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/work-ai-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/work-ai-wide-dark.svg"><img src="./assets/work-ai-wide-light.svg" width="100%" alt="I let AI touch production, with a kill switch. Default-deny. AI actions that are permissioned, reviewable, auditable and stoppable."></picture></a>
+<a href="https://rustylopez.dev/work/progressive-web-app-for-restricted-mobile-deployment"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/work-pwa-narrow-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/work-pwa-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/work-pwa-wide-dark.svg"><img src="./assets/work-pwa-wide-light.svg" width="100%" alt="A progressive web app for restricted devices. No app store. Installed straight from the browser."></picture></a>
+</p>
 
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<p>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/head-contact-narrow-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/head-contact-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/head-contact-wide-dark.svg"><img src="./assets/head-contact-wide-light.svg" width="100%" alt="Get in touch"></picture>
+<a href="https://calendly.com/rustylopez"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/contact-call-narrow-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/contact-call-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-call-wide-dark.svg"><img src="./assets/contact-call-wide-light.svg" width="100%" alt="Book a 30-minute call: calendly.com/rustylopez"></picture></a>
+<a href="https://rustylopez.dev/contact"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/contact-message-narrow-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/contact-message-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-message-wide-dark.svg"><img src="./assets/contact-message-wide-light.svg" width="100%" alt="Send a message: rustylopez.dev/contact"></picture></a>
+<a href="https://www.linkedin.com/in/rusty-lopez-764bb0257/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/contact-linkedin-narrow-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/contact-linkedin-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-linkedin-wide-dark.svg"><img src="./assets/contact-linkedin-wide-light.svg" width="100%" alt="Connect: LinkedIn"></picture></a>
+<a href="https://rustylopez.dev/work"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/contact-all-narrow-dark.svg"><source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/contact-all-narrow-light.svg"><source media="(prefers-color-scheme: dark)" srcset="./assets/contact-all-wide-dark.svg"><img src="./assets/contact-all-wide-light.svg" width="100%" alt="All case studies: rustylopez.dev/work"></picture></a>
+</p>

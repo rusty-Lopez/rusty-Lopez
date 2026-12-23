@@ -1,0 +1,34 @@
+{
+  "work": [
+    {
+      "id": "work-platform",
+      "title": "One engineer, entire business platform",
+      "note": "Production CRM and ERP, kept moving across daily operations.",
+      "result": "4M+ lines"
+    },
+    {
+      "id": "work-cloud",
+      "title": "Core platform online through cloud instability",
+      "note": "Response times on key operations, during regional cloud instability.",
+      "result": "~3 min to ~300 ms"
+    },
+    {
+      "id": "work-ai",
+      "title": "I let AI touch production, with a kill switch",
+      "note": "AI actions that are permissioned, reviewable, auditable and stoppable.",
+      "result": "Default-deny"
+    },
+    {
+      "id": "work-pwa",
+      "title": "A progressive web app for restricted devices",
+      "note": "Installed straight from the browser.",
+      "result": "No app store"
+    }
+  ],
+  "contact": [
+    ["contact-call", "Book a 30-minute call", "calendly.com/rustylopez"],
+    ["contact-message", "Send a message", "rustylopez.dev/contact"],
+    ["contact-linkedin", "Connect", "LinkedIn"],
+    ["contact-all", "All case studies", "rustylopez.dev/work"]
+  ]
+}
